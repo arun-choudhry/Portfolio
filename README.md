@@ -32,5 +32,5 @@ npm run preview
 
 ## Notes Before Publishing
 
-- Replace `public/resume.pdf` with your actual updated resume PDF (the file currently in the repo is a placeholder starter template).
+- Review `public/resume.pdf` and add your B.Tech college name, any diploma, work experience, or issued certifications if applicable.
 - FormSubmit (`https://formsubmit.co`) requires a one-time email confirmation click on the first live form submission from `arun.choudhry.212@gmail.com`.
