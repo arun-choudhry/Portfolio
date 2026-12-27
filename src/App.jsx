@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import InteractiveDotCanvas from './InteractiveDotCanvas.tsx';
 import {
-  ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight,
-  ArrowDown, Award, BadgeCheck, Check, Code2, Copy, ExternalLink, GitBranch, Layers3, Menu,
+  Activity, ArrowDownRight, ArrowUpRight,
+  ArrowDown, Award, BadgeCheck, Check, Code2, Copy, ExternalLink, Layers3, Menu,
   Phone, Send, X,
 } from 'lucide-react';
 
@@ -15,46 +14,22 @@ const profile = {
 
 const projects = [
   {
-    id: 'shopsphere', number: '01', title: 'ShopSphere', type: 'Full Stack Storefront', year: '2025', visual: 'shop', hue: '194',
-    description: 'A full-stack storefront with a PostgreSQL catalog, stock-aware checkout, account favorites, and saved order history. Spring Boot validates inventory and calculates order totals server-side.',
-    stack: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'JWT'],
-    highlights: ['Live inventory and product filters', 'Account favorites and persistent orders', 'Transactional checkout and stock restoration'],
-    demo: '/projects/shopsphere/',
-  },
-  {
-    id: 'taskflow', number: '02', title: 'TaskFlow', type: 'Project Management App', year: '2025', visual: 'tasks', hue: '267',
-    description: 'A private Kanban workspace with JWT authentication, PostgreSQL-backed task CRUD, priority filters, and server-validated workflow transitions. Each account can only access its own board.',
-    stack: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'JWT'],
-    highlights: ['Account-scoped task create, move, and delete', 'Validated priority and workflow rules', 'Live metrics computed from saved tasks'],
-    demo: '/projects/taskflow/',
-  },
-  {
-    id: 'medicare', number: '03', title: 'MediCare+', type: 'Healthcare Platform', year: '2024', visual: 'care', hue: '155',
-    description: 'A PostgreSQL-backed care directory with patient accounts, appointment requests, future-date validation, and conflict checks that prevent two patients requesting the same active slot.',
-    stack: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'JWT'],
-    highlights: ['Doctor and specialty search', 'Slot conflict checks and request cancellation', 'Patient-owned appointment history'],
-    demo: '/projects/medicare/',
-  },
-  {
-    id: 'learnloop', number: '04', title: 'LearnLoop', type: 'Learning Platform', year: '2024', visual: 'learn', hue: '39',
-    description: 'A course platform with database-stored lessons and account-specific completion history. The API validates lesson membership and prevents duplicate progress records.',
-    stack: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'JWT'],
-    highlights: ['Course and lesson records stored in PostgreSQL', 'Persistent progress per learner', 'Validated, idempotent completion updates'],
-    demo: '/projects/learnloop/',
-  },
-  {
-    id: 'devpulse', number: '05', title: 'DevPulse', type: 'Developer Dashboard', year: '2024', visual: 'pulse', hue: '328',
-    description: 'A GitHub-connected dashboard that fetches public repository details and open issue/PR counts, then saves tracked repositories, personal stars, and sync history to PostgreSQL.',
-    stack: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'GitHub API'],
-    highlights: ['Live public repository metadata', 'Account-owned tracked repos and stars', 'Persisted refresh and activity history'],
-    demo: '/projects/devpulse/',
-  },
-  {
-    id: 'greenbasket', number: '06', title: 'GreenBasket', type: 'Local Market App', year: '2023', visual: 'green', hue: '91',
-    description: 'A local-produce marketplace with a PostgreSQL catalog, per-customer orders, stock-aware checkout, inventory locking, and cancellation that restores available quantities.',
-    stack: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'JWT'],
-    highlights: ['Searchable catalog with current stock', 'Transactional order placement', 'Account order history and inventory-restoring cancellation'],
-    demo: '/projects/greenbasket/',
+    id: 'socialpulse',
+    number: '01',
+    title: 'Socialpulse',
+    type: 'Privacy-First Social Platform',
+    year: '2026',
+    url: 'https://mysocialpulse.web.app/',
+    displayUrl: 'mysocialpulse.web.app',
+    tagline: 'Your people, your pulse.',
+    description: 'A calmer, privacy-first social platform built for close friend circles—without algorithmic noise or ad tracking. Combines private-first feeds, 24-hour stories, real-time messaging, direct WebRTC voice/video calls, and built-in community safety controls.',
+    highlights: [
+      'Real-circle feeds with Public, Friends, or Private visibility',
+      'Private messaging, read receipts, view-once photos & WebRTC calls',
+      '24-hour stories & vertical reels up to 90 seconds',
+      'Block lists, reporting, DPDP data export & instant account deletion',
+    ],
+    tags: ['WebRTC', 'Real-Time Chat', 'PBKDF2-SHA256', 'Zero Ad Tracking'],
   },
 ];
 
@@ -69,46 +44,11 @@ const skillGroups = [
   { title: 'Languages', items: ['Java', 'JavaScript', 'SQL'] },
   { title: 'Frontend', items: ['HTML', 'CSS', 'React', 'Tailwind CSS', 'Bootstrap'] },
   { title: 'Backend & APIs', items: ['Spring Boot', 'Node.js', 'Express.js', 'REST APIs'] },
-  { title: 'Tools & workflow', items: ['GitHub', 'Git', 'Postman', 'MySQL', 'PostgreSQL', 'MondoDB', 'Hibernate'] },
+  { title: 'Tools & workflow', items: ['GitHub', 'Git', 'Postman', 'MySQL', 'PostgreSQL', 'MongoDB', 'Hibernate'] },
 ];
 
 function GlassIcon({ children, className = '' }) {
   return <span className={`glass-icon ${className}`} aria-hidden="true">{children}</span>;
-}
-
-function ProjectVisual({ project }) {
-  return (
-    <div className={`project-visual visual-${project.visual}`} style={{ '--project-hue': project.hue }} aria-hidden="true">
-      <div className="visual-noise" />
-      <div className="visual-topline"><span className="visual-logo"><span /> {project.title.toLowerCase()}</span><span className="visual-window"><i /><i /><i /></span></div>
-      {project.visual === 'shop' && <>
-        <div className="shop-copy"><small>OBJECTS FOR EVERY DAY</small><strong>Make room<br />for better.</strong><span>Thoughtful things, chosen well.</span></div>
-        <div className="shop-product shop-product--one"><b>01</b><i /></div><div className="shop-product shop-product--two"><b>02</b><i /></div><span className="visual-pill">EXPLORE THE EDIT <ArrowUpRight size={11} /></span>
-      </>}
-      {project.visual === 'tasks' && <>
-        <div className="tasks-board"><div className="task-title"><small>MONDAY, OCT 21</small><strong>Good morning, team <span>✳</span></strong><em>Your focus is looking good.</em></div><div className="task-columns"><div><small>TO DO <b>03</b></small><i /><i /><i /></div><div><small>IN PROGRESS <b>02</b></small><i /><i /></div><div><small>DONE <b>04</b></small><i /><i /><i /></div></div></div>
-        <div className="task-float">✦&nbsp; Nice work, Alex!</div>
-      </>}
-      {project.visual === 'care' && <>
-        <div className="care-header"><small>YOUR HEALTH, IN GOOD HANDS</small><strong>A little care<br />goes a long way.</strong></div>
-        <div className="care-card"><span className="care-avatar">✳</span><div><small>YOUR NEXT VISIT</small><b>Dr. Olivia Chen</b><em>Cardiology · 10:30 AM</em></div><span className="care-date">24<br /><small>OCT</small></span></div>
-        <div className="care-orbit care-orbit--one" /><div className="care-orbit care-orbit--two" />
-      </>}
-      {project.visual === 'learn' && <>
-        <div className="learn-copy"><small>YOUR NEXT CHAPTER</small><strong>Make learning<br />a daily thing.</strong><span>Keep your curiosity in motion.</span></div>
-        <div className="learn-stack"><div><span>✳</span><small>DESIGN</small><b>Think in systems</b><i><em /></i></div><div><span>◒</span><small>CODE</small><b>JavaScript, made clear</b><i><em /></i></div><div><span>⌘</span><small>PRODUCT</small><b>Build with intention</b><i><em /></i></div></div>
-      </>}
-      {project.visual === 'pulse' && <>
-        <div className="pulse-title"><small>YOUR CODE, AT A GLANCE</small><strong>Dev activity<span>.</span></strong></div>
-        <div className="pulse-card"><div className="pulse-metric"><small>CONTRIBUTIONS</small><b>1,284 <span>↑ 18%</span></b></div><div className="pulse-bars">{[40, 65, 48, 78, 56, 90, 61, 73, 48, 83, 59, 96, 69, 52, 78, 61, 88, 55, 73, 96].map((height, index) => <i key={index} style={{ height: `${height}%` }} />)}</div><div className="pulse-foot"><span>LESS</span><i /><i /><i /><i /><span>MORE</span></div></div>
-        <div className="pulse-sticker"><GitBranch size={17} /> OPEN SOURCE<br />IN PROGRESS</div>
-      </>}
-      {project.visual === 'green' && <>
-        <div className="green-sun" /><div className="green-copy"><small>FROM AROUND THE CORNER</small><strong>Fresh from<br />your neighbors.</strong><span>Local harvest, delivered.</span></div>
-        <div className="green-produce"><span>🥑</span><span>🍋</span><span>🍅</span><span>🥬</span></div><div className="green-basket">YOUR BASKET <b>03</b> <ArrowUpRight size={12} /></div>
-      </>}
-    </div>
-  );
 }
 
 function AboutMeSection({ linkedin }) {
@@ -122,7 +62,6 @@ function AboutMeSection({ linkedin }) {
           </figure>
         </div>
         <div className="about-copy">
-
           <h2 id="about-title">Hello, I am<br /><span>Arun Choudhry</span></h2>
           <div className="professional-summary" aria-labelledby="professional-summary-title">
             <div className="professional-summary-head"><span id="professional-summary-title"><Code2 size={14} /> PROFESSIONAL SUMMARY</span><small>JAVA · REACT · SPRING BOOT</small></div>
@@ -137,35 +76,6 @@ function AboutMeSection({ linkedin }) {
         </div>
       </div>
     </section>
-  );
-}
-
-function ProjectDialog({ project, onClose }) {
-  useEffect(() => {
-    if (!project) return undefined;
-    const onKeyDown = (event) => { if (event.key === 'Escape') onClose(); };
-    document.body.classList.add('dialog-open');
-    document.addEventListener('keydown', onKeyDown);
-    return () => { document.body.classList.remove('dialog-open'); document.removeEventListener('keydown', onKeyDown); };
-  }, [project, onClose]);
-
-  if (!project) return null;
-  return (
-    <div className="dialog-scrim" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <section className="project-dialog glass-panel" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title">
-        <button className=" dialog-x glass-button" onClick={onClose} aria-label="Close project details"><X size={18} /></button>
-        <ProjectVisual project={project} />
-        <div className="dialog-info">
-          <div className="eyebrow"><span>{project.number} / PROJECT CASE</span><span>{project.type}</span><span>{project.year}</span></div>
-          <h2 id="project-dialog-title">{project.title}<span>.</span></h2>
-          <p>{project.description}</p>
-          <h3>WHAT'S INSIDE</h3>
-          <ul>{project.highlights.map((highlight) => <li key={highlight}><Check size={15} />{highlight}</li>)}</ul>
-          <div className="dialog-stack">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
-          <div className="dialog-actions"><a href={project.demo} target="_blank" rel="noreferrer" className="button button-glass dialog-live"><ExternalLink size={16} /> Open live demo <ArrowUpRight size={16} /></a><a href={profile.linkedin} target="_blank" rel="noreferrer" className="button button-glass dialog-linkedin"><span className="linkedin-mark" aria-hidden="true">in</span> LinkedIn profile <ArrowUpRight size={16} /></a></div>
-        </div>
-      </section>
-    </div>
   );
 }
 
@@ -203,8 +113,6 @@ function CertificateDialog({ certificate, onClose }) {
 
 function App() {
   const [bootPhase, setBootPhase] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'done' : 'loading');
-  const [activeProject, setActiveProject] = useState(0);
-  const [selectedProject, setSelectedProject] = useState(null);
   const [selectedCertificate, setSelectedCertificate] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState('home');
@@ -213,18 +121,13 @@ function App() {
   const [contactStatus, setContactStatus] = useState('');
   const [contactStatusType, setContactStatusType] = useState('');
   const [isSendingContact, setIsSendingContact] = useState(false);
-  const carouselStart = useRef(null);
   const cursorRef = useRef(null);
-  const projectsRef = useRef(null);
-  const orbitRef = useRef(null);
-  const orbitOffsetRef = useRef(0);
-  const lastOrbitInteractionRef = useRef(Date.now());
   const { email, linkedin, name, mobile } = profile;
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const exitTimer = window.setTimeout(() => setBootPhase('leaving'), 4300);
-    const removeTimer = window.setTimeout(() => setBootPhase('done'), 4900);
+    const exitTimer = window.setTimeout(() => setBootPhase('leaving'), 1150);
+    const removeTimer = window.setTimeout(() => setBootPhase('done'), 1600);
     return () => {
       window.clearTimeout(exitTimer);
       window.clearTimeout(removeTimer);
@@ -232,79 +135,11 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    let frame = 0;
-    let targetY = window.scrollY;
-    let lastWheelAt = 0;
-    const maximumScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const cancelSmoothing = () => {
-      if (frame) window.cancelAnimationFrame(frame);
-      frame = 0;
-      targetY = window.scrollY;
-    };
-    const animateScroll = () => {
-      const currentY = window.scrollY;
-      const remaining = targetY - currentY;
-      if (Math.abs(remaining) < 0.8) {
-        window.scrollTo({ top: targetY, behavior: 'instant' });
-        frame = 0;
-        return;
-      }
-      window.scrollTo({ top: currentY + remaining * 0.24, behavior: 'instant' });
-      frame = window.requestAnimationFrame(animateScroll);
-    };
-    const handleWheel = (event) => {
-      const nestedScroll = event.target instanceof Element && event.target.closest('.project-dialog, .certificate-dialog, textarea, input, select, [contenteditable="true"]');
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.deltaY === 0 || nestedScroll) {
-        if (frame) cancelSmoothing();
-        return;
-      }
-      event.preventDefault();
-      const now = performance.now();
-      if (!frame || now - lastWheelAt > 180) targetY = window.scrollY;
-      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
-      targetY = Math.max(0, Math.min(maximumScroll(), targetY + event.deltaY * unit * 0.72));
-      lastWheelAt = now;
-      if (!frame) frame = window.requestAnimationFrame(animateScroll);
-    };
-    const cancelOnControl = (event) => {
-      if (event.target instanceof Element && event.target.closest('a, button, [role="button"]')) cancelSmoothing();
-    };
-    const cancelOnScrollKey = (event) => {
-      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) cancelSmoothing();
-    };
-    window.addEventListener('wheel', handleWheel, { passive: false });
-    window.addEventListener('pointerdown', cancelOnControl, { capture: true, passive: true });
-    window.addEventListener('touchstart', cancelSmoothing, { passive: true });
-    window.addEventListener('keydown', cancelOnScrollKey);
-    return () => {
-      window.removeEventListener('wheel', handleWheel);
-      window.removeEventListener('pointerdown', cancelOnControl, true);
-      window.removeEventListener('touchstart', cancelSmoothing);
-      window.removeEventListener('keydown', cancelOnScrollKey);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
-
-  const goToProject = (index) => {
-    const target = (index + projects.length) % projects.length;
-    const section = projectsRef.current;
-    if (!section) return;
-    orbitOffsetRef.current = 0;
-    lastOrbitInteractionRef.current = Date.now();
-    const scrollRange = section.offsetHeight - window.innerHeight;
-    const sectionStart = window.scrollY + section.getBoundingClientRect().top;
-    window.scrollTo({ top: sectionStart + Math.max(0, scrollRange) * (target / projects.length), behavior: 'smooth' });
-  };
-  const nextProject = () => goToProject(activeProject + 1);
-  const previousProject = () => goToProject(activeProject - 1);
-
-  useEffect(() => {
     const elements = document.querySelectorAll('[data-reveal]');
     if (!('IntersectionObserver' in window)) { elements.forEach((element) => element.classList.add('visible')); return undefined; }
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
-    }), { threshold: 0.12, rootMargin: '0px 0px -34px 0px' });
+    }), { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, []);
@@ -326,8 +161,8 @@ function App() {
     const updateSelection = () => {
       const navRect = nav.getBoundingClientRect();
       const linkRect = activeLink.getBoundingClientRect();
-      nav.style.setProperty('--selection-left', `${linkRect.left - navRect.left}px`);
-      nav.style.setProperty('--selection-top', `${linkRect.top - navRect.top}px`);
+      nav.style.setProperty('--selection-x', `${linkRect.left - navRect.left}px`);
+      nav.style.setProperty('--selection-y', `${linkRect.top - navRect.top}px`);
       nav.style.setProperty('--selection-width', `${linkRect.width}px`);
       nav.style.setProperty('--selection-height', `${linkRect.height}px`);
       nav.classList.add('has-selection');
@@ -350,21 +185,37 @@ function App() {
 
     let frame = 0;
     let latestPointerEvent = null;
+    let wasVisible = false;
+    let wasInteractive = false;
     const updateCursor = (event) => {
       if (event.pointerType === 'touch') return;
       latestPointerEvent = event;
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
         const pointerEvent = latestPointerEvent;
-        cursor.style.setProperty('--cursor-x', `${pointerEvent.clientX}px`);
-        cursor.style.setProperty('--cursor-y', `${pointerEvent.clientY}px`);
+        cursor.style.transform = `translate3d(${pointerEvent.clientX}px, ${pointerEvent.clientY}px, 0)`;
         const isInteractive = pointerEvent.target instanceof Element && Boolean(pointerEvent.target.closest('a, button, input, textarea, [role="button"]'));
-        cursor.classList.toggle('cursor-interactive', isInteractive);
-        cursor.classList.add('cursor-visible');
+        if (isInteractive !== wasInteractive) {
+          wasInteractive = isInteractive;
+          cursor.classList.toggle('cursor-interactive', isInteractive);
+        }
+        if (!wasVisible) {
+          wasVisible = true;
+          cursor.classList.add('cursor-visible');
+        }
         frame = 0;
       });
     };
-    const hideCursor = () => cursor.classList.remove('cursor-visible', 'cursor-interactive');
+    const hideCursor = () => {
+      if (wasVisible) {
+        wasVisible = false;
+        cursor.classList.remove('cursor-visible');
+      }
+      if (wasInteractive) {
+        wasInteractive = false;
+        cursor.classList.remove('cursor-interactive');
+      }
+    };
     const handlePointerOut = (event) => { if (!event.relatedTarget) hideCursor(); };
 
     window.addEventListener('pointermove', updateCursor, { passive: true });
@@ -374,88 +225,6 @@ function App() {
       window.removeEventListener('pointermove', updateCursor);
       window.removeEventListener('pointerout', handlePointerOut);
       window.removeEventListener('blur', hideCursor);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
-
-  useEffect(() => {
-    let frame = 0;
-    let autoplayTimer = 0;
-    let targetProgress = 0;
-    let displayedProgress = 0;
-    let displayedRotationOffset = orbitOffsetRef.current;
-    let lastFrameTime = 0;
-    let lastActiveProject = -1;
-    const projectCards = orbitRef.current?.querySelectorAll('.orbit-project-card') ?? [];
-    const animateStack = (timestamp) => {
-      const elapsed = lastFrameTime ? Math.min(48, timestamp - lastFrameTime) : 16;
-      lastFrameTime = timestamp;
-      const easing = 1 - Math.exp(-elapsed / (window.innerWidth <= 720 ? 95 : 150));
-      displayedProgress += (targetProgress - displayedProgress) * easing;
-      if (Math.abs(targetProgress - displayedProgress) < 0.00035) displayedProgress = targetProgress;
-      displayedRotationOffset += (orbitOffsetRef.current - displayedRotationOffset) * easing;
-      if (Math.abs(orbitOffsetRef.current - displayedRotationOffset) < 0.0005) displayedRotationOffset = orbitOffsetRef.current;
-
-      const rotation = displayedProgress * Math.PI * 2 + displayedRotationOffset;
-      const centerX = window.innerWidth;
-      const centerY = window.innerHeight * (window.innerWidth <= 720 ? 0.6 : 0.58);
-      const radiusX = window.innerWidth * 0.48;
-      const radiusY = window.innerHeight * 0.5;
-      projectCards.forEach((card, index) => {
-        const angle = rotation + Math.PI - (index * Math.PI * 2 / projects.length);
-        const depth = (1 - Math.cos(angle)) / 2;
-        card.style.setProperty('--orbit-x', `${(centerX + Math.cos(angle) * radiusX).toFixed(2)}px`);
-        card.style.setProperty('--orbit-y', `${(centerY + Math.sin(angle) * radiusY).toFixed(2)}px`);
-        const cardDepth = String(Math.round(2 + depth * 18));
-        if (card.style.zIndex !== cardDepth) card.style.zIndex = cardDepth;
-      });
-      const nextProjectIndex = Math.round(rotation / (Math.PI * 2 / projects.length)) % projects.length;
-      if (nextProjectIndex !== lastActiveProject) {
-        lastActiveProject = nextProjectIndex;
-        setActiveProject(nextProjectIndex);
-      }
-
-      if (displayedProgress !== targetProgress || displayedRotationOffset !== orbitOffsetRef.current) frame = window.requestAnimationFrame(animateStack);
-      else { frame = 0; lastFrameTime = 0; }
-    };
-    const updateOrbit = () => {
-      const section = projectsRef.current;
-      if (!section) return;
-      const scrollRange = Math.max(1, section.offsetHeight - window.innerHeight);
-      const sectionStart = window.scrollY + section.getBoundingClientRect().top;
-      targetProgress = Math.max(0, Math.min(1, (window.scrollY - sectionStart) / scrollRange));
-      if (!frame) frame = window.requestAnimationFrame(animateStack);
-    };
-    const scheduleAutoplay = () => {
-      if (autoplayTimer) return;
-      const wait = Math.max(300, 10000 - (Date.now() - lastOrbitInteractionRef.current));
-      autoplayTimer = window.setTimeout(() => {
-        autoplayTimer = 0;
-        const section = projectsRef.current;
-        const bounds = section?.getBoundingClientRect();
-        const sectionVisible = bounds && bounds.top < window.innerHeight && bounds.bottom > 0;
-        if (sectionVisible && !document.hidden && Date.now() - lastOrbitInteractionRef.current >= 10000) {
-          orbitOffsetRef.current += Math.PI * 2 / projects.length;
-          if (!frame) frame = window.requestAnimationFrame(animateStack);
-          lastOrbitInteractionRef.current = Date.now();
-        } else if (!sectionVisible || document.hidden) lastOrbitInteractionRef.current = Date.now();
-        scheduleAutoplay();
-      }, wait);
-    };
-    const handleScroll = () => {
-      lastOrbitInteractionRef.current = Date.now();
-      updateOrbit();
-      scheduleAutoplay();
-    };
-    const handleResize = () => updateOrbit();
-    updateOrbit();
-    scheduleAutoplay();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleResize);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleResize);
-      window.clearTimeout(autoplayTimer);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
@@ -500,36 +269,6 @@ function App() {
   };
 
   const closeMenu = () => setMenuOpen(false);
-  const handleSwipeStart = (event) => { carouselStart.current = { x: event.clientX, y: event.clientY }; };
-  const openProjectFromPointer = (event) => {
-    if (event.target.closest?.('a')) return;
-    if (event.target.closest?.('.carousel-controls, .carousel-topline, .project-heading')) return;
-    const cards = Array.from(orbitRef.current?.querySelectorAll('.orbit-project-card') ?? []);
-    const hitCard = event.target.closest?.('.orbit-project-card');
-    let projectIndex = hitCard ? cards.indexOf(hitCard) : -1;
-    if (projectIndex < 0) {
-      if (!event.target.closest?.('.carousel-window')) return;
-      const candidates = cards.map((card, index) => {
-        const rect = card.getBoundingClientRect();
-        const containsPoint = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
-        const dx = event.clientX - (rect.left + rect.width / 2);
-        const dy = event.clientY - (rect.top + rect.height / 2);
-        return { index, containsPoint, distance: dx * dx + dy * dy };
-      }).filter((candidate) => candidate.containsPoint).sort((a, b) => a.distance - b.distance);
-      projectIndex = candidates[0]?.index ?? -1;
-    }
-    if (projectIndex >= 0) setSelectedProject(projects[projectIndex]);
-  };
-  const handleSwipeEnd = (event) => {
-    if (carouselStart.current === null) return;
-    const deltaX = event.clientX - carouselStart.current.x;
-    const deltaY = event.clientY - carouselStart.current.y;
-    carouselStart.current = null;
-    if (Math.abs(deltaX) > 55 && Math.abs(deltaX) > Math.abs(deltaY)) {
-      deltaX < 0 ? nextProject() : previousProject();
-      return;
-    }
-  };
 
   return (
     <div className="portfolio-app">
@@ -549,7 +288,7 @@ function App() {
           <div className="boot-progress" aria-hidden="true"><i /></div>
           <div className="boot-panel-foot"><span>GOOD IDEAS, BUILT WELL</span><span>01 — 05</span></div>
         </div>
-      </div>}//
+      </div>}
       <div className="pointer-glow" ref={cursorRef} aria-hidden="true">
         <span className="pointer-glow-halo" />
       </div>
@@ -565,7 +304,6 @@ function App() {
 
       <main>
         <section className="hero section-wrap" id="home">
-          <InteractiveDotCanvas />
           <div className="hero-content" data-reveal>
             <div className="availability glass-chip"><span className="online-dot" /> OPEN TO OPPORTUNITIES <span className="chip-divider"></span></div>
             <h1>Full Stack Developer & <span className="gradient-type">JAVA Developer</span></h1>
@@ -588,29 +326,56 @@ function App() {
 
         <AboutMeSection linkedin={linkedin} />
 
-        <section className="projects-section section-wrap" id="projects" ref={projectsRef} onClickCapture={openProjectFromPointer}>
-          <div className="projects-sticky" style={{ '--active-project-hue': projects[activeProject]?.hue ?? '194' }}>
-            <div className="project-sticky-header">
-              <div className="section-heading project-heading" data-reveal><div><span className="section-kicker">02 / PROJECTS</span><h2>Ideas in <span>Motion</span><span className="heading-period"></span></h2></div>
-              </div>
-              <div className="carousel-topline"><span>SCROLL TO ROTATE CLOCKWISE</span></div>
-            </div>
-            <div className="carousel-window" onPointerDown={handleSwipeStart} onPointerUp={handleSwipeEnd} onPointerCancel={() => { carouselStart.current = null; }}>
-              <div className="orbit-scene">
-                <div className="carousel-ring" ref={orbitRef}>
-                  {projects.map((project, index) => <article aria-hidden={index !== activeProject} className={`orbit-project-card${index === activeProject ? ' orbit-project-active' : ''}`} key={project.id} style={{ '--orbit-x': '52vw', '--orbit-y': '58vh' }}>
-                    <div className="orbit-card-inner">
-                      <button type="button" tabIndex={index === activeProject ? 0 : -1} className="button button-glass rotating-project-open" onClick={() => setSelectedProject(project)} aria-label={`Open ${project.title} project details`}>
-                        <ProjectVisual project={project} />
-                        <div className="rotating-project-copy"><span className="project-type">{project.type}</span><h3>{project.title}</h3></div>
-                      </button>
-                      <a tabIndex={index === activeProject ? 0 : -1} className="project-repo" href={project.demo} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} live demo`}><ExternalLink size={13} /> Live demo</a>
+        <section className="featured-projects-section section-wrap" id="projects">
+          <div className="section-heading" data-reveal>
+            <div><span className="section-kicker">02 / PROJECTS</span><h2>Featured <span>work</span><span className="heading-period"></span></h2></div>
+          </div>
+          <div className="featured-project-list">
+            {projects.map((project) => (
+              <article className="featured-project-card glass-panel" key={project.id} data-reveal>
+                <a className="featured-project-preview" href={project.url} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} live website`}>
+                  <div className="sp-preview-top">
+                    <span className="sp-preview-brand"><span className="sp-logo-mark" aria-hidden="true"><Activity size={13} /></span><span>social<b>pulse.</b></span></span>
+                    <span className="sp-preview-dots" aria-hidden="true"><i /><i /><i /></span>
+                  </div>
+                  <div className="sp-preview-body">
+                    <span className="sp-preview-icon" aria-hidden="true"><Activity size={24} /></span>
+                    <span className="sp-preview-pill">A calmer, safer corner of the internet</span>
+                    <strong>Your people,<br /><span>your pulse.</span></strong>
+                    <div className="sp-preview-checks">
+                      <span><Check size={11} /> PBKDF2-SHA256</span>
+                      <span><Check size={11} /> Zero ad tracking</span>
+                      <span><Check size={11} /> WebRTC calls</span>
                     </div>
-                  </article>)}
+                  </div>
+                  <div className="sp-preview-foot">
+                    <span>{project.displayUrl}</span>
+                    <ArrowUpRight size={14} />
+                  </div>
+                </a>
+                <div className="featured-project-copy">
+                  <div className="featured-project-meta">
+                    <span>{project.number} / {project.type.toUpperCase()}</span>
+                    <span>{project.year}</span>
+                  </div>
+                  <h3>{project.title}<span>.</span></h3>
+                  <p className="featured-project-tagline">{project.tagline}</p>
+                  <p className="featured-project-description">{project.description}</p>
+                  <ul className="featured-project-highlights">
+                    {project.highlights.map((item) => <li key={item}><Check size={14} /><span>{item}</span></li>)}
+                  </ul>
+                  <div className="featured-project-tags">
+                    {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                  </div>
+                  <div className="featured-project-actions">
+                    <a className="button button-glass featured-project-cta" href={project.url} target="_blank" rel="noreferrer">
+                      <ExternalLink size={15} /> Visit live site <ArrowUpRight size={15} />
+                    </a>
+                    <span className="featured-project-url">{project.displayUrl}</span>
+                  </div>
                 </div>
-              </div>
-            </div>
-            <div className="carousel-controls"><div className="carousel-arrows"><button className="button button-glass round-control" onClick={previousProject} aria-label="Previous project"><ArrowLeft size={17} /></button><button className="button button-glass round-control" onClick={nextProject} aria-label="Next project"><ArrowRight size={17} /></button></div><div className="carousel-pagination" aria-label="Choose a project">{projects.map((project, index) => <button key={project.id} onClick={() => goToProject(index)} className={`button button-glass pagination-dot${index === activeProject ? ' dot-current' : ''}`} aria-label={`Show project ${index + 1}: ${project.title}`} aria-current={index === activeProject ? 'true' : undefined} />)}</div></div>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -661,7 +426,6 @@ function App() {
       </main>
 
       <footer className="footer section-wrap"><a className="brand footer-brand" href="#home"></a><span>CRAFTED WITH CURIOSITY <span className="footer-spark">✳</span> © {new Date().getFullYear()} {name.toUpperCase()}</span><a href="#home" className="back-top">BACK TO TOP <ArrowUpRight size={14} /></a></footer>
-      <ProjectDialog project={selectedProject} onClose={() => setSelectedProject(null)} />
       <CertificateDialog certificate={selectedCertificate} onClose={() => setSelectedCertificate(null)} />
     </div>
   );
