@@ -16,9 +16,9 @@ export default function Skills() {
         {skillCategories.map((category, index) => (
           <article
             key={category.id}
-            className="skill-card surface-card"
+            className={`skill-card surface-card${index >= 3 ? ' skill-card-wide' : ''}`}
             data-reveal="true"
-            style={{ '--delay': `${index * 60}ms` }}
+            style={{ '--delay': `${index * 65}ms` }}
           >
             <div className="skill-card-head">
               <span className="skill-index">{category.number}</span>

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import About from './components/About.jsx';
 import Contact from './components/Contact.jsx';
 import Education from './components/Education.jsx';
@@ -14,6 +14,30 @@ const ProjectModal = lazy(() => import('./components/ProjectModal.jsx'));
 export default function App() {
   const [activeNav, setActiveNav] = useState('home');
   const [selectedProject, setSelectedProject] = useState(null);
+  const progressRef = useRef(null);
+
+  useEffect(() => {
+    const bar = progressRef.current;
+    if (!bar || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
 
   useEffect(() => {
     const elements = document.querySelectorAll('[data-reveal]');
@@ -56,6 +80,10 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <div className="scroll-progress" aria-hidden="true">
+        <span ref={progressRef} />
+      </div>
+
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>

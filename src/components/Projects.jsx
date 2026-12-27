@@ -145,9 +145,9 @@ export default function Projects({ onSelectProject }) {
         {projects.map((project, index) => (
           <article
             key={project.id}
-            className="project-card surface-card"
+            className={`project-card surface-card${index >= 3 ? ' project-card-wide' : ''}`}
             data-reveal="true"
-            style={{ '--delay': `${index * 60}ms` }}
+            style={{ '--delay': `${index * 65}ms` }}
           >
             <div className="project-meta">
               <span>{project.number} / {project.category.toUpperCase()}</span>
