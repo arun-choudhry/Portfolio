@@ -1,4 +1,4 @@
-import { ArrowDownRight, Code2, Download, Mail } from 'lucide-react';
+import { ArrowDownRight, Code2, Download, Layers3, Mail } from 'lucide-react';
 import { profile } from '../data/portfolioData.js';
 import { GitHubMark, LinkedInMark } from './BrandIcons.jsx';
 
@@ -51,54 +51,65 @@ export default function Hero() {
         </div>
 
         <div className="hero-visual" data-reveal="true" aria-hidden="true">
-          <div className="code-card">
-            <div className="code-card-bar">
-              <span className="window-dots">
-                <i />
-                <i />
-                <i />
-              </span>
-              <span className="code-filename">Profile.java</span>
-              <Code2 size={14} />
-            </div>
-            <pre className="code-body">
-              <code>
-                <span className="tok-muted">{'// Core stack across my repositories\n'}</span>
-                <span className="tok-kw">public record</span>{' '}
-                <span className="tok-type">Developer</span>(
-                {'\n  '}String name,
-                {'\n  '}String focus,
-                {'\n  '}String[] stack
-                {'\n'}) {'{\n'}
-                {'  '}<span className="tok-kw">static</span> Developer profile() {'{\n'}
-                {'    '}<span className="tok-kw">return new</span> Developer(
-                {'\n      '}<span className="tok-str">&quot;Arun Choudhry&quot;</span>,
-                {'\n      '}<span className="tok-str">&quot;Java + React Full Stack&quot;</span>,
-                {'\n      '}<span className="tok-kw">new</span> String[] {'{'}
-                {'\n        '}<span className="tok-str">&quot;Spring Boot&quot;</span>,{' '}
-                <span className="tok-str">&quot;React&quot;</span>,
-                {'\n        '}<span className="tok-str">&quot;Hibernate&quot;</span>,{' '}
-                <span className="tok-str">&quot;MySQL&quot;</span>
-                {'\n      '}{'}'}
-                {'\n    '});
-                {'\n  }'}
-                {'\n}'}
-              </code>
-            </pre>
-            <div className="code-card-foot">
-              <span className="code-live">
-                <i />
-                B.Tech CSE · CDAC
-              </span>
-              <span>JAVA × REACT</span>
-            </div>
-          </div>
+          <div className="hero-orbit-stage">
+            <div className="hero-orbit hero-orbit-outer" />
+            <div className="hero-orbit hero-orbit-inner" />
 
-          <div className="stack-strip">
-            <span>Spring Boot</span>
-            <span>React 19</span>
-            <span>REST APIs</span>
-            <span>MySQL</span>
+            <div className="hero-terminal-tilt">
+              <div className="code-card hero-terminal">
+                <div className="code-card-bar">
+                  <span className="window-dots">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className="code-filename">developer.java</span>
+                  <Code2 size={14} />
+                </div>
+                <pre className="code-body">
+                  <code>
+                    <span className="tok-muted">{'// where ideas meet implementation\n'}</span>
+                    <span className="tok-kw">public class</span>{' '}
+                    <span className="tok-type">Developer</span> {'{\n'}
+                    {'  '}<span className="tok-kw">private final</span>{' '}
+                    <span className="tok-type">String</span> craft ={' '}
+                    <span className="tok-str">&quot;full stack&quot;</span>;
+                    {'\n  '}<span className="tok-kw">private final</span>{' '}
+                    <span className="tok-type">String</span> mindset ={' '}
+                    <span className="tok-str">&quot;always curious&quot;</span>;
+                    {'\n  '}<span className="tok-pink">&lt;Build /&gt;</span>{' '}
+                    <span className="tok-muted">{'// repeat\n'}</span>
+                    {'}'}
+                  </code>
+                </pre>
+                <div className="code-card-foot">
+                  <span className="code-live">
+                    <i />
+                    ALL SYSTEMS CURIOUS
+                  </span>
+                  <span>JAVA × REACT</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="orbit-badge orbit-badge-java">
+              <span className="orbit-badge-icon is-java">J</span>
+              <span>JAVA</span>
+            </div>
+            <div className="orbit-badge orbit-badge-react">
+              <span className="orbit-badge-icon is-react">✳</span>
+              <span>REACT</span>
+            </div>
+            <div className="orbit-badge orbit-badge-spring">
+              <span className="orbit-badge-icon is-spring">SB</span>
+              <span>SPRING<br />BOOT</span>
+            </div>
+            <div className="orbit-badge orbit-badge-apis">
+              <span className="orbit-badge-icon is-apis">
+                <Layers3 size={16} />
+              </span>
+              <span>APIs</span>
+            </div>
           </div>
         </div>
       </div>
